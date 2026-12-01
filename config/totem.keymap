@@ -4,10 +4,20 @@
 #include <dt-bindings/zmk/outputs.h>
 
 #define BASE 0
-#define LAYER_1 1
-
+#define LAYER_SYM 1
+#define LAYER_NUM 2
+#define AS(keycode) &as LS(keycode) keycode
 
 / {
+behaviors {
+    as: auto_shift {
+        compatible = "zmk,behavior-hold-tap";
+        #binding-cells = <2>;
+        tapping-term-ms = <170>;
+        flavor = "hold-preferred";
+        bindings = <&kp>, <&kp>;
+    };
+};
 
 
 
@@ -16,18 +26,28 @@
 
 base_layer {
         bindings = <
-                &kp Q       &kp W       &kp F       &kp P       &kp B           &kp J       &kp L       &kp U       &kp Y       &kp SEMI
-                &kp A       &kp R       &kp S       &kp T       &kp G           &kp M       &kp N       &kp E       &kp I       &kp O 
-    &kp ESC     &kp Z       &kp X       &kp C       &kp D       &kp V           &kp K       &kp H       &kp COMMA   &kp DOT     &kp FSLH    &bt BT_SEL 0
-                                        &to LAYER_1 &kp DEL   &kp SPACE          &kp RET      &kp BSPC    &trans
+                &kp Q           &kp W                   &kp F                   &kp P                   &kp B            &kp J                  &kp L                           &kp U                   &kp Y           &kp SEMI
+                &mt A LGUI      &mt R LALT              &mt S LCTRL             &mt T LSHIFT            &kp G            &kp M                  &mt N RSHIFT                    &mt E RCTRL             &mt I RALT      &mt O RGUI
+&kp ESC         &kp Z           &kp X                   &kp C                   &kp D                   &kp V            &kp K                  &kp H                           &kp COMMA               &kp DOT         &kp FSLH    &bt BT_SEL 0
+                                &kp ESC                 &kp SPACE               &kp TAB                                  &lt LAYER_SYM ENTER    &lt LAYER_NUM BACKSPACE         &kp DELETE
                         >;
                 };
 layer_1 {
         bindings = <
-                &trans       &trans       &trans       &trans       &trans           &trans       &trans       &trans       &trans       &trans
-                &kp N1       &kp N2       &kp N3       &kp N4       &kp N5           &kp N6       &kp N7       &kp N8       &kp N9       &kp N0 
-    &bt BT_CLR_ALL     &trans       &trans       &trans       &trans       &trans           &trans       &trans       &trans   &trans     &trans    &bt BT_SEL 0
-                                       &to BASE &kp DEL   &trans          &trans      &trans    &trans
+                &kp LBRC        &kp AMPERSAND           kp ASTERISK            &kp LPAR        &kp RBRC                &trans          &trans          &trans          &trans          &trans
+                &kp COLON       &kp DOLLAR              &kp PERCENT             &kp CARET       &kp PLUS                &trans          &kp RSHIFT      &kp RCTRL       &kp RALT        &kp RGUI
+&to BASE        &kp TILDE       &kp EXCLAMATION         &kp AT_SIGN             &kp HASH        &kp PIPE                &trans          &trans          &trans          &trans          &trans          &bt BT_CLR_ALL
+                                                        &kp LPAR                &kp RPAR        &kp MINUS               &trans          &trans          &trans
+                        >;
+                };
+
+
+layer_2 {
+        bindings = <
+                kp AS(LEFT_BRACKET)            kp AS(N7)              kp AS(N8)              kp AS(N9)      kp AS(RIGHT_BRACKET)                   &trans        &trans          &trans          &trans          &trans
+                kp AS(SEMICOLON)               kp AS(N4)              kp AS(N5)              kp AS(N6)      kp AS(EQUAL)                           &trans        &kp RSHIFT      &kp RCTRL       &kp RALT        &kp RGUI
+&to BASE        kp AS(GRAVE)                   kp AS(N1)              kp AS(N2)              kp AS(N3)      kp AS(BACKSLASH)                       &trans        &trans          &trans          &trans          &trans          &bt BT_SEL 0
+                                               kp AS(PERIOD)          kp AS(N0)              kp AS(MINUS)   &trans                                  &trans          &trans
                         >;
                 };
         };
