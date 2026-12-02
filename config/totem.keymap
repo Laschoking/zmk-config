@@ -54,7 +54,7 @@ behaviors {
 base_layer {
         bindings = <
                 &kp Q                       &kp W                   &kp F                   &kp P                   &kp B            &kp J                  &kp L                           &kp U                   &kp Y           &kp SEMI
-                &hml LGUI A                 &hml LALT R             &hml LCTRL S            &hml LSHIFT T           &kp G            &kp M                  &rml RSHIFT N                   &rml RCTRL E            &rml RALT I     &rml RGUI O
+                &hml LGUI A                 &hml LALT R             &hml LCTRL S            &hml LSHIFT T           &kp G            &kp M                  &hmr RSHIFT N                   &hmr RCTRL E            &hmr RALT I     &hmr RGUI O
 &trans          &kp Z                       &kp X                   &kp C                   &kp D                   &kp V            &kp K                  &kp H                           &kp COMMA               &kp DOT         &kp FSLH    &bt BT_NXT
                                             &kp ESC                 &kp TAB                 &kp SPACE                                &lt LAYER_SYM ENTER    &lt LAYER_NUM BACKSPACE         &kp DELETE
                         >;
